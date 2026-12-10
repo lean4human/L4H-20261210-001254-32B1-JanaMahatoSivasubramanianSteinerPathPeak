@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-001254-32B1-JanaMahatoSivasubramanianSteinerPathPeak",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer $n>5$, let $P_n$ be the path on vertices $1,\\ldots,n$ with edges $e_i=\\{i,i+1\\}$ for $1\\le i\\le n-1$. Put $f_j=\\{j,j+2\\}$ for $1\\le j\\le n-2$ and use the ordered basis\n$$\nB=(e_1,f_1,e_2,f_2,\\ldots,e_{n-2},f_{n-2},e_{n-1}).\n$$\nThe 2-Steiner distance matrix $D_2(P_n)$ is indexed by two-element vertex subsets. For two such subsets $S,T$, its $(S,T)$ entry is the minimum number of edges in a connected subtree of $P_n$ containing $S\\cup T$. Let $D_{P_n}=D_2(P_n)[B,B]$ be the principal submatrix with both rows and columns in the order given by $B$. Write\n$$\n\\det(xI-D_{P_n})=\\sum_{i=0}^{2n-3}a_i x^i.\n$$\nFor every such $n$, does every index $\\ell$ in $0,\\ldots,2n-4$ satisfying\n$$\n|a_\\ell|=\\max_{0\\le i\\le 2n-4}|a_i|\n$$\nequal $n-1$?",
+          "title": "Jana–Mahato–Sivasubramanian Conjecture 29 on the 2-Steiner coefficient peak of a path",
+          "value": "The conjecture proposes an exact peak index for the unimodal absolute values of the nonleading coefficients, sharpening the upper-bound result for paths in Theorem 28."
+        },
+        "zh": {
+          "statement": "对整数 $n>5$，令 $P_n$ 为顶点集为 $\\{1,\\ldots,n\\}$ 的路径，其边为 $e_i=\\{i,i+1\\}$（$1\\le i\\le n-1$）。令 $f_j=\\{j,j+2\\}$（$1\\le j\\le n-2$），取有序基\n$$\nB=(e_1,f_1,e_2,f_2,\\ldots,e_{n-2},f_{n-2},e_{n-1}).\n$$\n$P_n$ 的 2-Steiner 距离矩阵 $D_2(P_n)$ 以二元顶点子集为指标。对任意两个这样的子集 $S,T$，其 $(S,T)$ 条目是包含 $S\\cup T$ 的连通子树的最少边数。令 $D_{P_n}=D_2(P_n)[B,B]$ 为行、列均按 $B$ 排列的主子矩阵。写作\n$$\n\\det(xI-D_{P_n})=\\sum_{i=0}^{2n-3}a_i x^i.\n$$\n对每个这样的 $n$，是否每个满足\n$$\n|a_\\ell|=\\max_{0\\le i\\le 2n-4}|a_i|\n$$\n的下标 $\\ell\\in\\{0,\\ldots,2n-4\\}$ 都等于 $n-1$？",
+          "title": "Jana–Mahato–Sivasubramanian 关于路径 2-Steiner 距离主子矩阵系数峰位的猜想 29",
+          "value": "定理 28 给出了路径情形的峰位上界。猜想试图确定非最高次项系数绝对值构成的单峰序列的精确峰位。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rakesh Jana",
+          "Iswar Mahato",
+          "Sivaramakrishnan Sivasubramanian"
+        ],
+        "locator": "§5.3, Conjecture 29, printed and PDF p. 18.",
+        "path": "README.md",
+        "prior_credit": "Jana, Mahato, and Sivasubramanian give an upper bound on the path coefficient peak in Theorem 28 and ask for the exact index in Conjecture 29. The pinned TrureTuring theorem refutes Conjecture 29 with a 16-vertex path whose coefficient at index 16 attains the maximum.",
+        "revision": "0e02cabce5c90a06593fd2a3d417ebac2ffaf008",
+        "sha256": "ca36b8da38fcc9a54e2f2dc15c09c7c484cd9ef37b49c5793d3707421eba1a27"
+      },
+      "state": "preparing",
+      "target_digest": "5a53e9ad6f60cfaf9ad83cb517a280645e21a44d2f7ff2cf15c0a0e79f90795d"
+    }
+  }
 }
