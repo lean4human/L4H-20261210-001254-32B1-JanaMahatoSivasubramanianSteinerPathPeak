@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first permitted path order is six. The order five and all smaller values are outside the conjecture, while orders above the reported computations remain included.",
+      "clause": "path-order",
+      "conclusion": "The assertion concerns the specified path at each admissible order and applies to each coefficient index that meets the maximum premise.",
+      "definitions": "Remark 23 uses the consecutive vertex labels one through n, embodied by the two endpoint labels generated for each pair in the frozen basis.",
+      "dependencies": "This domain uses Remark 23 and the first condition of Conjecture 29 in the pinned preprint. Lean represents it with natural numbers and a strict inequality.",
+      "hypotheses": "The full path-order hypothesis is the strict inequality five less than n. The source computations for smaller test orders do not bound the quantified domain.",
+      "nonvacuity": "The natural-number domain contains all orders beginning at six, and the consecutive-edge construction defines a path at each such order.",
+      "quantifiers": "The path order is universally quantified, and every integer strictly greater than five has a unique natural-number representative.",
+      "scope_and_credit": "Jana, Mahato, and Sivasubramanian pose the conjecture in arXiv:2407.03309v1. The frozen goal specializes to their path family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Position zero gives e₁. Position 2*n−5 gives fₙ₋₂, and the final even position 2*n−4 gives eₙ₋₁. Every endpoint stays between one and n.",
+      "clause": "ordered-basis",
+      "conclusion": "The generated order is exactly e₁, f₁, e₂, f₂ through eₙ₋₂, fₙ₋₂, eₙ₋₁, as specified for both matrix axes.",
+      "definitions": "For t=2k the endpoints are k+1 and k+2, giving e at index k+1. For t=2k+1 the endpoints are k+1 and k+3, giving f at index k+1.",
+      "dependencies": "The index order comes from Remark 23. Fin bounds the positions, natural parity selects the type, and the Finset literal represents an unordered pair.",
+      "hypotheses": "The path order from the conjecture gives 2*n−3 legal positions. Natural subtraction computes the intended dimension on this guarded domain.",
+      "nonvacuity": "There are n−1 edge pairs and n−2 distance-two pairs. They are distinct within each type and have distinct endpoint differences across the two types.",
+      "quantifiers": "Each zero-based index t in Fin (2*n−3) specifies a pair, with even positions covering every edge and odd positions covering every distance-two pair.",
+      "scope_and_credit": "The frozen target uses the explicit basis from the authors’ Remark 23. The basis theorem itself is source background for the coordinate list.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal or overlapping row and column pairs give the actual union of their endpoints. A diagonal edge pair has distance one and a diagonal distance-two pair has distance two.",
+      "clause": "steiner-distance",
+      "conclusion": "The natural-number infimum of the containing interval edge counts is their minimum, exactly the specified 2-Steiner distance entry before the integer cast.",
+      "definitions": "A nonempty connected subtree of a path is the interval from a to b. The condition on each v enforces containment and b−a is its edge count.",
+      "dependencies": "The subtree minimum is the definition recalled in the introduction, attributed there to Azimi and Sivasubramanian. Lean uses Finset membership and the natural infimum.",
+      "hypotheses": "For frozen matrix entries the input Finset is the union of two valid basis pairs, so it is nonempty and all of its vertices lie in one through n.",
+      "nonvacuity": "The full interval from one through n contains every admissible union and supplies an edge count. Thus the infimum on each actual matrix entry is over a nonempty set.",
+      "quantifiers": "For each pair of row and column indices, the distance ranges over all connected subpaths containing every vertex of their union.",
+      "scope_and_credit": "The general tree definition is applied to the source path, where connected subtrees are intervals. The extrema of the union supply a containing interval with minimal edge count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last rows and columns use e₁ and eₙ₋₁ respectively, and equal matrix indices use the Steiner distance of just their common pair.",
+      "clause": "principal-submatrix",
+      "conclusion": "Evaluating the entries directly produces the principal restriction D₂(Pₙ)[B,B] and the common row and column order stated in the source.",
+      "definitions": "The entry at t,u is the natural Steiner distance of the union of basis n t and basis n u, cast to integers.",
+      "dependencies": "The distance comes from the introduction and the common index list from Remark 23. The integer cast preserves its natural-number value.",
+      "hypotheses": "Both row and column pairs come from the single explicitly ordered list B associated with the same admissible path order n.",
+      "nonvacuity": "At n=6 the index type has nine elements and the containing interval exists for every entry. The same definition gives a square matrix at every allowed n.",
+      "quantifiers": "The two matrix indices range independently over the same type Fin (2*n−3), allowing all ordered choices of row and column.",
+      "scope_and_credit": "The paper names this particular principal submatrix D with path subscript immediately after Remark 23. The Lean definition computes those very entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The polynomial expansion includes the monic term of degree 2*n−3. The coefficient comparison runs only through the immediately preceding degree 2*n−4.",
+      "clause": "characteristic-polynomial",
+      "conclusion": "The monic characteristic polynomial has degree 2*n−3 and its coefficient aᵢ is the value used via charpoly.coeff i in the frozen proposition.",
+      "definitions": "Mathlib Matrix.charpoly uses det(xI−D), and Polynomial.coeff i retrieves the raw coefficient of x to the power i over the integers.",
+      "dependencies": "Equation (1) fixes the determinant orientation. The text on page two specifies unnormalized coefficients for peak questions, matching Mathlib coefficient access.",
+      "hypotheses": "The matrix dimension is 2*n−3. Its entries are integers, so the determinant gives integer coefficients with the same values in the real interpretation.",
+      "nonvacuity": "For n greater than five the dimension is positive, and the determinant has the leading monomial contributed by the diagonal x terms.",
+      "quantifiers": "The coefficient indexed by i is taken from the characteristic polynomial of the path matrix at the same universally quantified order n.",
+      "scope_and_credit": "The expansion and sign convention come from the pinned preprint. The frozen proposition uses the coefficients of the principal submatrix for paths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both index zero and index 2*n−4 are compared and the monic coefficient is excluded. The predicted index n−1 lies in the range for every allowed n.",
+      "clause": "peak-implication",
+      "conclusion": "The implication goes from attainment of the maximum magnitude to ℓ=n−1, so all maximizing positions must have that value even if the input permits ties.",
+      "definitions": "A coefficient magnitude equals the maximum on a finite range containing its own index exactly when it dominates every magnitude in that range.",
+      "dependencies": "The absolute values use the monic characteristic polynomial of the ordered path matrix. Finiteness and inclusion of ℓ justify replacing the displayed max equality with inequalities.",
+      "hypotheses": "The only conditions on a candidate are its inclusive index bound and its pairwise domination of the absolute values of all nonleading coefficients.",
+      "nonvacuity": "The index range contains zero and is finite for every admissible n. Its integer magnitudes attain a maximum, so some candidate meets the premise.",
+      "quantifiers": "For each admissible n, every natural ℓ through 2*n−4 is tested. The inner universal comparison ranges over every natural i through the same bound.",
+      "scope_and_credit": "Conjecture 29 is the authors’ positive assertion. The pinned TrureTuring result establishes its negation. Conjecture 30 instead supplies a separate coefficient identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "500c8787615c37d4057d1ea5402abc1199182dde7765e9f98a07032b828468e3",
+  "repository": "lean4human/L4H-20261210-001254-32B1-JanaMahatoSivasubramanianSteinerPathPeak",
+  "reviewer_operation": "site-review-MSfgoTMjqg3Ge10FV3XULCaiTtCbRdr4hQYVmErdy3A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared §1, Eq. (1), the unnormalized coefficient convention and the 2-Steiner definition, and §5.3, Remark 23 and its following paragraph, with Conjecture 29 and each frozen proof obligation. The README and Lean cover the path domain, ordered basis, subtree minimum, common principal restriction, monic characteristic coefficients and the full quantified maximum implication. The bilingual decoded statements state the same mathematics. Every maximizing index is included, along with both endpoints of the nonleading coefficient range. The neighboring Conjecture 30 has its own coefficient conclusion and source coordinate.",
+  "source_digest": "ca36b8da38fcc9a54e2f2dc15c09c7c484cd9ef37b49c5793d3707421eba1a27",
+  "target_id": "proposition"
+}
