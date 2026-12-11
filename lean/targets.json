@@ -24,6 +24,30 @@
           "value": "定理 28 给出了路径情形的峰位上界。猜想试图确定非最高次项系数绝对值构成的单峰序列的精确峰位。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admissible path has six vertices. The basis ends at eₙ₋₁. The maximum comparison includes indices zero and 2*n−4, with ties retained and the monic degree 2*n−3 outside the range.",
+        "correspondence": {
+          "conclusion": "For every path order and every candidate satisfying those conditions, the candidate index equals n−1.",
+          "correspondence": "The frozen README states the same path, alternating basis, distance, principal matrix and coefficient implication. Lean uses interval infima, an integer matrix and natural indices, and expresses maximum attainment through coefficient-magnitude domination.",
+          "definitions": "The 2-Steiner distance is the minimum containing-subtree edge count. The specified alternating path basis selects both axes of the principal matrix. Its integer characteristic polynomial has the source determinant orientation.",
+          "hypotheses": "The path has integer order n greater than five, the candidate is an integer index from zero through 2*n−4, and its coefficient magnitude attains the maximum over that same range.",
+          "reviewer": "site-review-MSfgoTMjqg3Ge10FV3XULCaiTtCbRdr4hQYVmErdy3A",
+          "scope": "The target records Conjecture 29 as the positive universal proposition. Theorem 28 supplies historical context, and Conjecture 30 concerns the independent coefficient identity on the same matrix.",
+          "source_statement": "ArXiv:2407.03309v1, §5.3, Conjecture 29 on printed and PDF page 18. Remark 23 and its next paragraph on page 14 identify the path matrix used by the conjecture."
+        },
+        "dependencies": "The paper basis is Remark 23 and its next paragraph, the distance definition is on page three, and Eq. (1) and page two fix the polynomial and coefficient conventions. The frozen Lean file imports Mathlib.",
+        "domains": "Path orders, endpoints and coefficient indices use natural numbers. On the specified integer ranges these coincide with the source domains. Matrix entries and characteristic coefficients are interpreted over the integers.",
+        "evidence": {
+          "audit_sha256": "5e17254f090e5cb29158cf9c0ac9bc27eea12b93c678434860a14e81a01d722c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "500c8787615c37d4057d1ea5402abc1199182dde7765e9f98a07032b828468e3"
+        },
+        "nonvacuity": "Admissible paths exist at every order from six onward. The full interval contains every union of basis pairs, and the finite nonempty coefficient range always has a maximizing index.",
+        "preparer": "site-publication-0e02cabce5c90a06593fd2a3d417ebac2ffaf008",
+        "reviewer": "site-review-MSfgoTMjqg3Ge10FV3XULCaiTtCbRdr4hQYVmErdy3A",
+        "source_sha256": "ca36b8da38fcc9a54e2f2dc15c09c7c484cd9ef37b49c5793d3707421eba1a27",
+        "target_digest": "5a53e9ad6f60cfaf9ad83cb517a280645e21a44d2f7ff2cf15c0a0e79f90795d"
+      },
       "source": {
         "authors": [
           "Rakesh Jana",
@@ -36,7 +60,7 @@
         "revision": "0e02cabce5c90a06593fd2a3d417ebac2ffaf008",
         "sha256": "ca36b8da38fcc9a54e2f2dc15c09c7c484cd9ef37b49c5793d3707421eba1a27"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5a53e9ad6f60cfaf9ad83cb517a280645e21a44d2f7ff2cf15c0a0e79f90795d"
     }
   }

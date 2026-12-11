@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $n>5$, let $P_n$ be the path on vertices $1,\\ldots,n$",
+      "id": "path-order",
+      "lean_fragment": "∀ n : ℕ, 5 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B=(e_1,f_1,e_2,f_2,\\ldots,e_{n-2},f_{n-2},e_{n-1}).",
+      "id": "ordered-basis",
+      "lean_fragment": "def JanaMahatoSivasubramanianSteinerPeak.basis (n : ℕ) (t : Fin (2 * n - 3)) : Finset ℕ :=\n  if t.val % 2 = 0 then {t.val / 2 + 1, t.val / 2 + 2} else {t.val / 2 + 1, t.val / 2 + 3}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "its $(S,T)$ entry is the minimum number of edges in a connected subtree of $P_n$ containing $S\\cup T$.",
+      "id": "steiner-distance",
+      "lean_fragment": "noncomputable def JanaMahatoSivasubramanianSteinerPeak.steiner (n : ℕ) (S : Finset ℕ) : ℕ :=\n  sInf {k | ∃ a b : ℕ, 1 ≤ a ∧ a ≤ b ∧ b ≤ n ∧ b - a = k ∧ ∀ v ∈ S, a ≤ v ∧ v ≤ b}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D_{P_n}=D_2(P_n)[B,B]$ be the principal submatrix with both rows and columns in the order given by $B$.",
+      "id": "principal-submatrix",
+      "lean_fragment": "noncomputable def JanaMahatoSivasubramanianSteinerPeak.D (n : ℕ) :\n    Matrix (Fin (2 * n - 3)) (Fin (2 * n - 3)) ℤ :=\n  fun t u =>\n    (JanaMahatoSivasubramanianSteinerPeak.steiner n\n      (JanaMahatoSivasubramanianSteinerPeak.basis n t ∪ JanaMahatoSivasubramanianSteinerPeak.basis n u) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\det(xI-D_{P_n})=\\sum_{i=0}^{2n-3}a_i x^i.",
+      "id": "characteristic-polynomial",
+      "lean_fragment": "|(JanaMahatoSivasubramanianSteinerPeak.D n).charpoly.coeff i|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $n$, does every index $\\ell$ in $0,\\ldots,2n-4$ satisfying\n$$\n|a_\\ell|=\\max_{0\\le i\\le 2n-4}|a_i|\n$$\nequal $n-1$?",
+      "id": "peak-implication",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 5 < n → ∀ ℓ : ℕ, ℓ ≤ 2 * n - 4 →\n    (∀ i : ℕ, i ≤ 2 * n - 4 →\n      |(JanaMahatoSivasubramanianSteinerPeak.D n).charpoly.coeff i| ≤\n        |(JanaMahatoSivasubramanianSteinerPeak.D n).charpoly.coeff ℓ|) → ℓ = n - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0e02cabce5c90a06593fd2a3d417ebac2ffaf008",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target encodes the ordered principal 2-Steiner matrix over the integers and the full implication from coefficient-magnitude maximization to the proposed index. The pinned TrureTuring declaration supplies a refutation on the path of order sixteen.",
+      "credit": "Rakesh Jana, Iswar Mahato, and Sivaramakrishnan Sivasubramanian posed Conjecture 29 in arXiv:2407.03309v1 in 2024. Azimi and Sivasubramanian receive credit for the cited 2-Steiner matrix definition. TrureTuring contributors provided the subsequent formal refutation.",
+      "motivation": "Conjecture 29 asks for the precise peak position among unnormalized nonleading coefficient magnitudes. It follows the upper bound for paths in Theorem 28 and the small-order observations recorded on page 17.",
+      "statement": "For an integer $n>5$, let $P_n$ be the path on vertices $1,\\ldots,n$ with edges $e_i=\\{i,i+1\\}$ for $1\\le i\\le n-1$. Put $f_j=\\{j,j+2\\}$ for $1\\le j\\le n-2$ and use the ordered basis\n$$\nB=(e_1,f_1,e_2,f_2,\\ldots,e_{n-2},f_{n-2},e_{n-1}).\n$$\nThe 2-Steiner distance matrix $D_2(P_n)$ is indexed by two-element vertex subsets. For two such subsets $S,T$, its $(S,T)$ entry is the minimum number of edges in a connected subtree of $P_n$ containing $S\\cup T$. Let $D_{P_n}=D_2(P_n)[B,B]$ be the principal submatrix with both rows and columns in the order given by $B$. Write\n$$\n\\det(xI-D_{P_n})=\\sum_{i=0}^{2n-3}a_i x^i.\n$$\nFor every such $n$, does every index $\\ell$ in $0,\\ldots,2n-4$ satisfying\n$$\n|a_\\ell|=\\max_{0\\le i\\le 2n-4}|a_i|\n$$\nequal $n-1$?",
+      "title": "Jana–Mahato–Sivasubramanian Conjecture 29 on the 2-Steiner coefficient peak of a path"
+    },
+    "zh": {
+      "contribution": "冻结目标在整数上定义有序的 2-Steiner 距离主子矩阵，并完整表达从达到最大绝对值到候选下标等于路径阶数减一的蕴含。固定的 TrureTuring 声明以十六个顶点的路径否证该命题。",
+      "credit": "Rakesh Jana、Iswar Mahato 和 Sivaramakrishnan Sivasubramanian 在 2024 年的 arXiv:2407.03309v1 中提出猜想 29。原文将 2-Steiner 距离矩阵的定义归于 Azimi 与 Sivasubramanian。后续形式化否证由 TrureTuring 贡献者给出。",
+      "motivation": "定理 28 给出路径的峰位上界。作者据第 17 页的小阶计算提出猜想 29，试图确定特征多项式未归一化的非最高次系数绝对值的精确峰位。",
+      "statement": "对整数 $n>5$，令 $P_n$ 为顶点集为 $\\{1,\\ldots,n\\}$ 的路径，其边为 $e_i=\\{i,i+1\\}$（$1\\le i\\le n-1$）。令 $f_j=\\{j,j+2\\}$（$1\\le j\\le n-2$），取有序基\n$$\nB=(e_1,f_1,e_2,f_2,\\ldots,e_{n-2},f_{n-2},e_{n-1}).\n$$\n$P_n$ 的 2-Steiner 距离矩阵 $D_2(P_n)$ 以二元顶点子集为指标。对任意两个这样的子集 $S,T$，其 $(S,T)$ 条目是包含 $S\\cup T$ 的连通子树的最少边数。令 $D_{P_n}=D_2(P_n)[B,B]$ 为行、列均按 $B$ 排列的主子矩阵。写作\n$$\n\\det(xI-D_{P_n})=\\sum_{i=0}^{2n-3}a_i x^i.\n$$\n对每个这样的 $n$，是否每个满足\n$$\n|a_\\ell|=\\max_{0\\le i\\le 2n-4}|a_i|\n$$\n的下标 $\\ell\\in\\{0,\\ldots,2n-4\\}$ 都等于 $n-1$？",
+      "title": "Jana–Mahato–Sivasubramanian 关于路径 2-Steiner 距离主子矩阵系数峰位的猜想 29"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-001254-32B1-JanaMahatoSivasubramanianSteinerPathPeak",
+  "review_scope": {
+    "boundary_cases": "The first admissible path has six vertices. The basis ends at eₙ₋₁. The maximum comparison includes indices zero and 2*n−4, with ties retained and the monic degree 2*n−3 outside the range.",
+    "correspondence": {
+      "conclusion": "For every path order and every candidate satisfying those conditions, the candidate index equals n−1.",
+      "correspondence": "The frozen README states the same path, alternating basis, distance, principal matrix and coefficient implication. Lean uses interval infima, an integer matrix and natural indices, and expresses maximum attainment through coefficient-magnitude domination.",
+      "definitions": "The 2-Steiner distance is the minimum containing-subtree edge count. The specified alternating path basis selects both axes of the principal matrix. Its integer characteristic polynomial has the source determinant orientation.",
+      "hypotheses": "The path has integer order n greater than five, the candidate is an integer index from zero through 2*n−4, and its coefficient magnitude attains the maximum over that same range.",
+      "reviewer": "site-review-MSfgoTMjqg3Ge10FV3XULCaiTtCbRdr4hQYVmErdy3A",
+      "scope": "The target records Conjecture 29 as the positive universal proposition. Theorem 28 supplies historical context, and Conjecture 30 concerns the independent coefficient identity on the same matrix.",
+      "source_statement": "ArXiv:2407.03309v1, §5.3, Conjecture 29 on printed and PDF page 18. Remark 23 and its next paragraph on page 14 identify the path matrix used by the conjecture."
+    },
+    "dependencies": "The paper basis is Remark 23 and its next paragraph, the distance definition is on page three, and Eq. (1) and page two fix the polynomial and coefficient conventions. The frozen Lean file imports Mathlib.",
+    "domains": "Path orders, endpoints and coefficient indices use natural numbers. On the specified integer ranges these coincide with the source domains. Matrix entries and characteristic coefficients are interpreted over the integers.",
+    "nonvacuity": "Admissible paths exist at every order from six onward. The full interval contains every union of basis pairs, and the finite nonempty coefficient range always has a maximizing index.",
+    "preparer": "site-publication-0e02cabce5c90a06593fd2a3d417ebac2ffaf008",
+    "reviewer": "site-review-MSfgoTMjqg3Ge10FV3XULCaiTtCbRdr4hQYVmErdy3A",
+    "source_sha256": "ca36b8da38fcc9a54e2f2dc15c09c7c484cd9ef37b49c5793d3707421eba1a27",
+    "target_digest": "5a53e9ad6f60cfaf9ad83cb517a280645e21a44d2f7ff2cf15c0a0e79f90795d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rakesh Jana",
+      "Iswar Mahato",
+      "Sivaramakrishnan Sivasubramanian"
+    ],
+    "locator": "§5.3, Conjecture 29, printed and PDF p. 18.",
+    "path": "README.md",
+    "prior_credit": "Jana, Mahato, and Sivasubramanian give an upper bound on the path coefficient peak in Theorem 28 and ask for the exact index in Conjecture 29. The pinned TrureTuring theorem refutes Conjecture 29 with a 16-vertex path whose coefficient at index 16 attains the maximum.",
+    "revision": "0e02cabce5c90a06593fd2a3d417ebac2ffaf008",
+    "sha256": "ca36b8da38fcc9a54e2f2dc15c09c7c484cd9ef37b49c5793d3707421eba1a27"
+  },
+  "source_digest": "ca36b8da38fcc9a54e2f2dc15c09c7c484cd9ef37b49c5793d3707421eba1a27",
+  "sources": {
+    "README.md": {
+      "sha256": "ca36b8da38fcc9a54e2f2dc15c09c7c484cd9ef37b49c5793d3707421eba1a27"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-\nDefinitions adapted from TrureTuring at b253d330cf4d798996da941c53ba792e34f46e40.\nSee arXiv:2407.03309v1, Remark 23 and Conjecture 29.\n-/\n\n/-- A containing subpath on vertices from `a` to `b` has `b - a` edges. -/\nnoncomputable def JanaMahatoSivasubramanianSteinerPeak.steiner (n : ℕ) (S : Finset ℕ) : ℕ :=\n  sInf {k | ∃ a b : ℕ, 1 ≤ a ∧ a ≤ b ∧ b ≤ n ∧ b - a = k ∧ ∀ v ∈ S, a ≤ v ∧ v ≤ b}\n\n/-- The ordered row-space basis alternates `eᵢ = {i, i+1}` and `fᵢ = {i, i+2}`,\nwith `eₙ₋₁` last. -/\ndef JanaMahatoSivasubramanianSteinerPeak.basis (n : ℕ) (t : Fin (2 * n - 3)) : Finset ℕ :=\n  if t.val % 2 = 0 then {t.val / 2 + 1, t.val / 2 + 2} else {t.val / 2 + 1, t.val / 2 + 3}\n\n/-- The principal submatrix indexed by the ordered basis in both dimensions. -/\nnoncomputable def JanaMahatoSivasubramanianSteinerPeak.D (n : ℕ) :\n    Matrix (Fin (2 * n - 3)) (Fin (2 * n - 3)) ℤ :=\n  fun t u =>\n    (JanaMahatoSivasubramanianSteinerPeak.steiner n\n      (JanaMahatoSivasubramanianSteinerPeak.basis n t ∪ JanaMahatoSivasubramanianSteinerPeak.basis n u) : ℤ)\n\n/-- Conjecture 29 says that every maximizing index among the nonleading coefficients is `n - 1`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 5 < n → ∀ ℓ : ℕ, ℓ ≤ 2 * n - 4 →\n    (∀ i : ℕ, i ≤ 2 * n - 4 →\n      |(JanaMahatoSivasubramanianSteinerPeak.D n).charpoly.coeff i| ≤\n        |(JanaMahatoSivasubramanianSteinerPeak.D n).charpoly.coeff ℓ|) → ℓ = n - 1\n",
+    "state": "preparing",
+    "target_digest": "5a53e9ad6f60cfaf9ad83cb517a280645e21a44d2f7ff2cf15c0a0e79f90795d"
+  },
+  "target_id": "proposition"
+}
